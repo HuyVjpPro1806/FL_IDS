@@ -1,0 +1,115 @@
+{
+  "run_directory": "runs/ton_iot_15clients_security_a05_v1",
+  "seed": 42,
+  "tasks": [
+    "binary"
+  ],
+  "tuning_task": "binary",
+  "models": [
+    "dnn",
+    "cnn"
+  ],
+  "trials_per_model": 10,
+  "startup_trials": 5,
+  "rounds": 15,
+  "local_epochs": 3,
+  "baseline_epochs": 45,
+  "client_optimizer": "adam",
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.999,
+  "adam_epsilon": 1e-07,
+  "selection": "mean_client_validation_f1",
+  "checkpoint_selection": "final_round",
+  "threshold": 0.5,
+  "early_stopping": {
+    "monitor": "val_loss",
+    "patience": 5,
+    "min_delta": 0.0,
+    "restore_best_weights": true
+  },
+  "model_tuning": {
+    "dnn": {
+      "anchor": {
+        "architecture": "8-4-2",
+        "dropout": 0.5,
+        "batch_size": 1024,
+        "client_learning_rate": 0.0005
+      },
+      "search_space": {
+        "architecture": [
+          "8-4-2",
+          "12-6-3",
+          "16-8-4"
+        ],
+        "dropout": [
+          0.3,
+          0.4,
+          0.5
+        ],
+        "batch_size": [
+          1024,
+          2048,
+          4096
+        ],
+        "client_learning_rate": [
+          0.0005,
+          0.001,
+          0.002
+        ]
+      }
+    },
+    "cnn": {
+      "anchor": {
+        "architecture": "8-16-8",
+        "kernel_size": 3,
+        "dropout": 0.2,
+        "batch_size": 2048,
+        "client_learning_rate": 0.0005
+      },
+      "search_space": {
+        "architecture": [
+          "4-8-4",
+          "8-16-8",
+          "16-32-16"
+        ],
+        "dropout": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "batch_size": [
+          1024,
+          2048,
+          4096
+        ],
+        "client_learning_rate": [
+          0.0003,
+          0.0005,
+          0.001
+        ],
+        "kernel_size": [
+          3,
+          5
+        ]
+      }
+    }
+  },
+  "split_directory": "data_splits/security_15clients_a05_v1",
+  "experiment_seeds": [
+    42
+  ],
+  "security": {
+    "byzantine_bound": 3,
+    "malicious_clients": 3,
+    "attacks": [
+      "clean"
+    ],
+    "clip_quantile": 0.9
+  },
+  "profile": "baseline",
+  "final_scenarios": [
+    "centralized",
+    "fedavg_weighted"
+  ],
+  "result_directory": "runs/ton_iot_15clients_baseline_a05_v1/results"
+}

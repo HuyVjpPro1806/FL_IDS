@@ -1,0 +1,59 @@
+{
+  "protocol": "ton_iot_15clients_security_binary_v2",
+  "seed": 42,
+  "source_csv": "dataset/NF-ToN-IoT-v2/NF-ToN-IoT-v2.csv",
+  "expected_source_sha256": "7751fb955ca50a2c113ec455eddd39ca23fcfa99eb1ab488c4526c43c2a20081",
+  "chunksize": 200000,
+  "cleaning": {
+    "duplicate_key": "39_raw_float64_predictors",
+    "keep": "first_source_row",
+    "conflict_target": "binary_label",
+    "conflict_action": "drop_entire_input_group",
+    "attack_metadata": "representative_and_all_source_attack_labels"
+  },
+  "max_pool_rows": 2500000,
+  "sampling": "all_clean_attack_then_benign_without_replacement",
+  "group_pool_fractions": [
+    0.63,
+    0.07,
+    0.3
+  ],
+  "clients": [
+    "ton_1",
+    "ton_2",
+    "ton_3",
+    "ton_4",
+    "ton_5",
+    "ton_6",
+    "ton_7",
+    "ton_8",
+    "ton_9",
+    "ton_10",
+    "ton_11",
+    "ton_12",
+    "ton_13",
+    "ton_14",
+    "ton_15"
+  ],
+  "partition": {
+    "method": "attack_family_dirichlet",
+    "alpha": 0.5,
+    "seed": 42,
+    "groups": "Benign_and_nine_attack_types",
+    "client_size_quota": null,
+    "attack_fraction_quota": null
+  },
+  "preprocessing": "per_client_signed_log1p_zscore_fit_only_clip_8",
+  "class_names": [
+    "Benign",
+    "Backdoor",
+    "DoS",
+    "DDoS",
+    "Injection",
+    "MITM",
+    "Password",
+    "Ransomware",
+    "Scanning",
+    "XSS"
+  ]
+}

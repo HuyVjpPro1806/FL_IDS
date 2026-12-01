@@ -1,0 +1,37 @@
+{
+  "extends": "configs/tuning.json",
+  "profile": "robustness",
+  "workflow": "security_sweep_v2",
+  "models": ["cnn"],
+  "security_run_directory": "runs/ton_iot_15clients_security_sweep_v2",
+  "result_directory": "runs/ton_iot_15clients_security_sweep_v2/results",
+  "experiment_seeds": [
+    42
+  ],
+  "final_scenarios": [
+    "fedavg_weighted",
+    "median",
+    "trimmed_mean",
+    "clipped_fedavg",
+    "krum"
+  ],
+  "security": {
+    "bound_policy": "match_malicious_count",
+    "malicious_client_counts": [1, 2, 3, 4, 5, 6],
+    "attacks": [
+      "label_flip_attack_to_benign",
+      "scaled_sign_flip",
+      "model_replacement"
+    ],
+    "sign_flip_scale": 1.0,
+    "clip_quantile": 0.9,
+    "model_replacement": {
+      "target": "attack_to_benign",
+      "scale_policy": "inverse_malicious_fit_mass"
+    }
+  },
+  "training_subset": {
+    "excluded_samples": 8000,
+    "exclusion_seed": 2026
+  }
+}
